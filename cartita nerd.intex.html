@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Corazón con carta y música</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #ffe6eb;
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Corazón */
+    .heart {
+      position: relative;
+      width: 100px;
+      height: 90px;
+      background: red;
+      transform: rotate(-45deg);
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    .heart:before,
+    .heart:after {
+      content: "";
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      background: red;
+      border-radius: 50%;
+    }
+    .heart:before {
+      top: -50px;
+      left: 0;
+    }
+    .heart:after {
+      left: 50px;
+      top: 0;
+    }
+    .heart:hover {
+      transform: rotate(-45deg) scale(1.1);
+    }
+
+    /* Carta */
+    .carta {
+      display: none;
+      position: absolute;
+      background: white;
+      padding: 20px 30px;
+      border: 3px solid #ff4d6d;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      animation: abrir 0.5s ease forwards;
+      text-align: left;
+      font-family: Arial, sans-serif;
+      font-size: 11pt;
+      color: #333;
+      max-width: 400px;
+      line-height: 1.4;
+    }
+
+    @keyframes abrir {
+      from { transform: scale(0.5); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* Botón cerrar */
+    .cerrar {
+      display: block;
+      margin-top: 15px;
+      padding: 5px 10px;
+      background: #ff4d6d;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 11pt;
+    }
+    .cerrar:hover {
+      background: #e03b5a;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="heart" onclick="mostrarCarta()"></div>
+
+  <div class="carta" id="carta">
+    Holappp, qué forma más pro de hacer una carta, ¿no? Bueno, solo te escribo esto porque siento que puedo expresarme mejor así y no en persona, porque de verdad me pones nervioso y este tipo de temas o conversaciones me resultan difíciles. Perdóname.  
+
+    Pero bueno, solo quería decirte que muchas gracias por estar, aun cuando ya había hecho mucho como para que no quieras seguir. Nunca he hecho las cosas con afán de dañar, solo que estoy roto y no sé cuidar algo cuando lo tengo (estoy trabajando en mejorar, como ya te dije).  
+
+    Pero aja, de verdad gracias por todo lo que hiciste y por estar y compartir un pedacito de tu vida conmigo. Sé que no hice las cosas de la mejor manera y espero algún día tener la oportunidad de demostrarte lo mucho que te amo y amarte como mereces y como sé que puedo hacerlo. Créeme que te quiero y te quiero 24/7.  
+
+    Perdón si te hice sentir que solo te quiero cuando estás ausente, pero no es así, te quiero siempre. Sé que soy tan impredecible que te hago pensar en cuándo sí quiero y cuándo no; no tienes por qué creerme, pero contigo siempre quiero y querré porque no sé qué tienes, qué haces, qué dices, pero me haces siempre buscar intentarlo una y otra vez.  
+
+    Espero poder compartir más contigo, pero no como una amistad. Sé que podría tener una amistad contigo, pero realmente no quiero y me dolería mucho limitarme a una amistad cuando sabemos que no es lo único que quiero contigo.  
+
+    Pero en fin, perdí la oportunidad que tenía y reitero que espero algún día tenerla de vuelta, pero cuando sea capaz de darte lo que mereces. Te amo muchísimo, alma.  
+
+    Ayosssss ❤️
+
+    <button class="cerrar" onclick="cerrarCarta()">Cerrar</button>
+  </div>
+
+  <!-- Audio -->
+  <audio id="musica" src="neskuik.mp3"></audio>
+
+  <script>
+    function mostrarCarta() {
+      document.getElementById("carta").style.display = "block";
+      document.getElementById("musica").play();
+    }
+
+    function cerrarCarta() {
+      document.getElementById("carta").style.display = "none";
+      var audio = document.getElementById("musica");
+      audio.pause();
+      audio.currentTime = 0; // Reinicia la canción
+    }
+  </script>
+
+</body>
+</html>
+
